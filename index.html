@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Slovenščina Quest</title>
+  <link rel="icon" href="icons/icon-192.png">
+  <!-- Phone app (PWA): install to home screen, works offline -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1d1838">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SloQuest">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Visual theme on top of the pixel base. Remove this line for the plain pixel look. -->
+  <link rel="stylesheet" href="css/arcane.css">
+</head>
+<body>
+  <canvas id="bg"></canvas>
+  <canvas id="fx"></canvas>
+  <div id="app"><div class="loading">Nalagam … <span class="blink">▮</span></div></div>
+  <div id="toasts"></div>
+
+  <!-- Core engine (load order matters) -->
+  <script src="js/core/sq.js"></script>
+  <script src="js/core/util.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/audio.js"></script>
+  <script src="js/core/fx.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/core/grammar.js"></script>
+  <script src="js/core/quiz.js"></script>
+  <script src="js/core/achievements.js"></script>
+  <script src="js/core/app.js"></script>
+
+  <!-- Lists every data file and game mode. Add new files there. -->
+  <script src="manifest.js"></script>
+  <script>SQ.boot();</script>
+  <script>
+    // Offline support when served over http(s); skipped when opened as a local file
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
+  </script>
+</body>
+</html>
