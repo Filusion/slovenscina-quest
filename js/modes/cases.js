@@ -36,7 +36,9 @@
       (S.state.settings.caseHints ? ` <span class="case-chip">${info.n}. ${info.sl}</span>` : '');
     const prompt = U.esc(sl).replace('___', '<span class="blank">___</span>');
     const explain = `<div class="sent">${U.esc(full)}</div><div class="dim">${U.esc(en)}</div>
-      <div><b>${info.n}. ${info.sl}</b> (${info.q}): ${U.esc(t.why || info.use)}</div>`;
+      <div><b>${info.n}. ${info.sl}</b> (${info.q}): ${U.esc(t.why || info.use)}</div>
+      <div class="ctip">💡 ${SQ.mode('grammar').caseTip(e.c)}</div>
+      <div class="chips mt">${SQ.mode('grammar').caseLink(e.c)} ${SQ.mode('grammar').chooserLink()}</div>`;
 
     // sometimes: "which case is this?"
     if (!hard && box >= 2 && Math.random() < 0.15) {
@@ -75,7 +77,7 @@
       <div class="title">${U.esc(n.sl)} ${UI.speakBtn(n.sl)}</div>
       <div class="dim">${U.esc(n.en)} · ${{ m: 'moški spol', f: 'ženski spol', n: 'srednji spol' }[n.g]}${n.anim ? ' · živo' : ''} · ${n.lvl}</div>
       <table class="gtable mt"><tr><th>sklon</th><th>vprašanje</th><th>ednina</th><th>množina</th></tr>
-      ${CS.map((c, i) => `<tr><td><b>${c.n}. ${c.sl}</b></td><td class="dim">${c.q}</td><td>${U.esc(d.sg[i])}</td><td>${n.noPl ? '<span class="dim">-</span>' : U.esc(d.pl[i])}</td></tr>`).join('')}
+      ${CS.map((c, i) => `<tr><td><b class="cg-a" data-note="sklon-${c.id}">${c.n}. ${c.sl}</b></td><td class="dim">${c.q}</td><td>${U.esc(d.sg[i])}</td><td>${n.noPl ? '<span class="dim">-</span>' : U.esc(d.pl[i])}</td></tr>`).join('')}
       </table>${n.pp ? `<div class="dim">kje? <b>${n.pp} ${U.esc(d.sg[4])}</b> · kam? <b>${n.pp} ${U.esc(d.sg[3])}</b> · od kod? <b>${n.pp === 'na' ? U.sz(d.sg[1]) : 'iz'} ${U.esc(d.sg[1])}</b></div>` : ''}`);
   }
 
@@ -96,6 +98,8 @@
           <button class="btn primary" data-act="play">▶ Vadi (${st.runLength})</button>
           <button class="btn pink" data-act="test">⚔ Preizkus (20)</button>
           <button class="btn gold" data-act="book">📖 Slovnica: skloni</button>
+          <button class="btn" data-act="any">🔎 Katerikoli samostalnik</button>
+          <button class="btn" data-act="which">🧭 Kateri sklon?</button>
         </div>
       </div>
       <div class="panel">
@@ -114,6 +118,8 @@
       play: () => play(false),
       test: () => play(true),
       book: () => SQ.mode('grammar').openNote('skloni', menu),
+      any: () => SQ.mode('decliner').open(menu),
+      which: () => SQ.mode('grammar').openNote('kateri-sklon', menu),
       noun: i => nounTable(ns[+i])
     });
   }

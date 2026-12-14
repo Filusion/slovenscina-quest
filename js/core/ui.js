@@ -80,6 +80,22 @@
 
   UI.speakBtn = text => SQ.audio.canSpeak() ? `<button class="spk" data-say="${U.esc(text)}" title="Izgovori">🔊</button>` : '';
 
+  /* Phones: wrap every table in a box that scrolls sideways, so wide tables never push the page
+     off-screen. Watches the whole page, so tables added later (screens, overlays, feedback) are covered too. */
+  UI.fitTables = root => root.querySelectorAll('table').forEach(t => {
+    if (t.parentElement && t.parentElement.classList.contains('tscroll')) return;
+    const w = document.createElement('div');
+    w.className = 'tscroll';
+    t.replaceWith(w);
+    w.appendChild(t);
+  });
+  new MutationObserver(muts => {
+    for (const m of muts) for (const n of m.addedNodes) {
+      if (n.nodeType !== 1) continue;
+      if (n.tagName === 'TABLE') UI.fitTables(n.parentElement || n); else if (n.querySelector('table')) UI.fitTables(n);
+    }
+  }).observe(document.body, { childList: true, subtree: true });
+
   // Global listeners
   document.addEventListener('keydown', e => { if (UI.onKey && !document.querySelector('.overlay')) UI.onKey(e); });
   document.addEventListener('click', e => {

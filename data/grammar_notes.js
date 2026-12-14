@@ -7,6 +7,7 @@ SQ.addNotes([
   id: "skloni", icon: "🔮", title: "Šest sklonov", en: "The six cases",
   html: `
   <p>Slovenian nouns change their ending depending on their role in the sentence. Each case has a <b>question</b> that helps you find it.</p>
+  <div class="hlbox">Not sure which case to use? Go through <button class="chip cg-link" data-note="kateri-sklon">🧭 Kateri sklon?</button> step by step, or open a case for when to use it, tricks and common mistakes: <button class="chip cg-link" data-note="sklon-nom">1.</button> <button class="chip cg-link" data-note="sklon-gen">2.</button> <button class="chip cg-link" data-note="sklon-dat">3.</button> <button class="chip cg-link" data-note="sklon-acc">4.</button> <button class="chip cg-link" data-note="sklon-loc">5.</button> <button class="chip cg-link" data-note="sklon-ins">6.</button></div>
   <table class="gtable">
     <tr><th>Sklon</th><th>Vprašanje</th><th>Kdaj?</th><th>Primer</th></tr>
     <tr><td><b>1. imenovalnik</b></td><td>kdo? kaj?</td><td>subject, basic form</td><td>To je <em>mama</em>.</td></tr>
@@ -45,12 +46,13 @@ SQ.addNotes([
   html: `
   <table class="gtable">
     <tr><th>Sklon</th><th>Predlogi</th><th>Primeri</th></tr>
-    <tr><td>rodilnik</td><td>brez, do, iz, od, z/s (from), blizu, zraven, mimo, zaradi, med (during)</td><td>brez sladkorja · do centra · iz Ljubljane · s pošte · od mame</td></tr>
+    <tr><td>rodilnik</td><td>brez, do, iz, od, z/s (from), blizu, zraven, mimo, zaradi</td><td>brez sladkorja · do centra · iz Ljubljane · s pošte · od mame</td></tr>
     <tr><td>dajalnik</td><td>k/h, proti, kljub</td><td>k zdravniku · h kolegu · proti morju · kljub dežju</td></tr>
-    <tr><td>tožilnik</td><td>v, na (kam?), za (for), čez, skozi, med/pred/nad/pod (with movement)</td><td>grem v trgovino · na morje · hvala za pomoč · čez cesto</td></tr>
+    <tr><td>tožilnik</td><td>v, na (kam?), za (for), čez, skozi, po (to fetch), med/pred/nad/pod (with movement)</td><td>grem v trgovino · na morje · hvala za pomoč · čez cesto · grem po kruh</td></tr>
     <tr><td>mestnik</td><td>v, na (kje?), o, pri, po</td><td>v trgovini · na morju · o filmu · pri mami · po službi</td></tr>
-    <tr><td>orodnik</td><td>z/s (with), pred, za (behind), nad, pod, med (location)</td><td>z mamo · pred kinom · za hišo · pod mizo</td></tr>
+    <tr><td>orodnik</td><td>z/s (with), pred, za (behind), nad, pod, med (location · during)</td><td>z mamo · pred kinom · za hišo · pod mizo · med tednom</td></tr>
   </table>
+  <div class="hlbox">Which case <b>v, na, pred, za, pod, nad, med, z/s, po</b> take depends on <b>kje? / kam?</b> or on their meaning. See <button class="chip cg-link" data-note="kateri-sklon">🧭 Kateri sklon?</button></div>
   <h3>V ali na?</h3>
   <p>Most closed spaces and cities take <b>v</b>: v trgovini, v Ljubljani, v službi. Open areas, events and some institutions take <b>na</b>: na pošti, na morju, na koncertu, na fakulteti, na Bledu. You have to learn which one each place takes.</p>
   <table class="gtable">
